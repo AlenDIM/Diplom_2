@@ -3,7 +3,6 @@ package tests;
 import client.OrderClient;
 import client.UserClient;
 import io.qameta.allure.Description;
-import io.qameta.allure.Step;
 import io.qameta.allure.junit4.DisplayName;
 import io.restassured.response.Response;
 import model.Order;
@@ -17,9 +16,9 @@ import java.util.Collections;
 import java.util.List;
 
 import static org.apache.http.HttpStatus.*;
-import static org.junit.Assert.assertEquals;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
+import static org.junit.Assert.assertEquals;
 
 @DisplayName("Создание заказа")
 public class OrderTest {
@@ -45,7 +44,7 @@ public class OrderTest {
     }
 
     @Test
-    @Step("Создание заказа с авторизацией – 200 OK")
+    @DisplayName("Создание заказа с авторизацией – 200 OK")
     @Description("Авторизованный пользователь с валидными ингредиентами получает успешный ответ с номером заказа")
     public void createOrderWithAuthShouldReturnSuccess() {
         Order order = new Order(validIngredientIds.subList(0, 2));
@@ -57,7 +56,7 @@ public class OrderTest {
     }
 
     @Test
-    @Step("Создание заказа без авторизации – 401 Unauthorized (по документации)")
+    @DisplayName("Создание заказа без авторизации – 401 Unauthorized (по документации)")
     @Description("Неавторизованный пользователь не может создать заказ – ожидается 401 и сообщение")
     public void createOrderWithoutAuthShouldReturnUnauthorized() {
         Order order = new Order(validIngredientIds.subList(0, 2));
@@ -68,7 +67,7 @@ public class OrderTest {
     }
 
     @Test
-    @Step("Создание заказа без ингредиентов – 400 Bad Request")
+    @DisplayName("Создание заказа без ингредиентов – 400 Bad Request")
     @Description("Пустой список ингредиентов вызывает ошибку 400 с сообщением")
     public void createOrderWithoutIngredientsShouldReturnError() {
         Order order = new Order(Collections.emptyList());
@@ -79,7 +78,7 @@ public class OrderTest {
     }
 
     @Test
-    @Step("Создание заказа с неверным хешем ингредиента – 500 Internal Server Error")
+    @DisplayName("Создание заказа с неверным хешем ингредиента – 500 Internal Server Error")
     @Description("Передача несуществующего ID ингредиента приводит к ошибке сервера 500")
     public void createOrderWithWrongIngredientHashShouldReturnError() {
         Order order = new Order(Collections.singletonList("wrong_hash"));
